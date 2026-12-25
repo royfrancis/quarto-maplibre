@@ -1,0 +1,52 @@
+/* Maps and popups stay light, so do not inherit the text color of dark themes */
+.quarto-maplibre {
+  color: #333;
+  width: 100%;
+  margin-bottom: 1rem;
+  z-index: 1;
+}
+
+/* Remove default background/border for custom icon markers */
+.quarto-maplibre-icon {
+  background: transparent !important;
+  border: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Keep page and slide image styles from resizing image markers */
+.quarto-maplibre img.quarto-maplibre-image {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Error message shown in place of a map. Works on light and dark pages */
+.quarto-maplibre-error {
+  display: block;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(220, 53, 69, 0.45);
+  border-radius: 6px;
+  background-color: rgba(220, 53, 69, 0.12);
+}
+
+/* Message on top of an empty map, which has dark text on all pages */
+.quarto-maplibre-style-error {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  padding-right: 3.5rem;
+  background-color: #fbe7e9;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.quarto-maplibre .maplibregl-popup-content a,
+.quarto-maplibre .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
