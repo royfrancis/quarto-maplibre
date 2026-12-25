@@ -1,0 +1,63 @@
+---
+title: quarto-maplibre
+subtitle: "Add MapLibre maps to Quarto documents"
+format: html
+maplibre:
+  demo:
+    center: [2.3222, 48.8584]
+    zoom: 13
+    height: "400px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [2.2945, 48.8584]
+        popup: "<b>Eiffel Tower</b>"
+        tooltip: "Eiffel Tower"
+        color: "#e74c3c"
+---
+
+{{< maplibre demo >}}
+
+## Features
+
+- Interactive maps with any MapLibre style
+- Markers with popups, tooltips and colors
+- Bootstrap Icons and images as markers
+- Tilted and rotated maps
+- Navigation, scale, fullscreen and location controls
+- Configuration in YAML metadata or inline shortcode arguments
+- MapLibre map and marker options passed straight through
+
+## Install
+
+- Requires Quarto >= 1.4.0
+- In the root of the Quarto project, run in the terminal:
+
+```bash
+quarto add royfrancis/quarto-maplibre
+```
+
+This installs the extension in the `_extensions` folder.
+
+## Usage
+
+Define a map in the document YAML, then place it anywhere with the shortcode. This is the map at the top of this page:
+
+````markdown
+---
+maplibre:
+  demo:
+    center: [2.3222, 48.8584]
+    zoom: 13
+    height: "400px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [2.2945, 48.8584]
+        popup: "<b>Eiffel Tower</b>"
+        tooltip: "Eiffel Tower"
+        color: "#e74c3c"
+---
+
+{{{< maplibre demo >}}}
+````
+
+See [Usage](usage.qmd) for examples, try the options in the [Playground](playground.qmd), and see the [README](https://github.com/royfrancis/quarto-maplibre#options) for all options.

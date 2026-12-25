@@ -1,0 +1,270 @@
+---
+title: Playground
+subtitle: Try out the extension options interactively
+format:
+  html:
+    page-layout: full
+    toc: false
+---
+
+```{=html}
+<link rel="stylesheet" href="_extensions/maplibre/assets/maplibre-gl.css">
+<link rel="stylesheet" href="_extensions/maplibre/maplibre.css">
+<script src="_extensions/maplibre/assets/maplibre-gl.js"></script>
+<script src="_extensions/maplibre/maplibre.js"></script>
+
+<style>
+.pg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.pg-controls,
+.pg-output {
+  min-width: 0;
+}
+
+/* Dark date pickers and scrollbars */
+.quarto-dark .pg-controls {
+  color-scheme: dark;
+}
+
+.pg-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+.pg-grid .form-label {
+  margin-bottom: 0.15rem;
+  font-size: 0.875rem;
+}
+.pg-grid pre {
+  white-space: pre-wrap;
+}
+
+@media (min-width: 992px) {
+  .pg-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  /* Stays below the navbar and scrolls on its own */
+  .pg-controls {
+    position: sticky;
+    top: 4.75rem;
+    align-self: start;
+    max-height: calc(100vh - 5.5rem);
+    /* Room for the scrollbar and the outline of the selected input */
+    margin-left: -0.25rem;
+    padding: 0 0.5rem 0.25rem 0.25rem;
+    overflow: auto;
+  }
+}
+</style>
+
+<form class="pg-grid" id="pg-form">
+  <div class="pg-controls">
+    <div class="pg-pair mb-3">
+      <div>
+        <label class="form-label" for="pg-lng">Longitude</label>
+        <input class="form-control" id="pg-lng" type="number" min="-180" max="180" step="any" value="2.31">
+      </div>
+      <div>
+        <label class="form-label" for="pg-lat">Latitude</label>
+        <input class="form-control" id="pg-lat" type="number" min="-90" max="90" step="any" value="48.8584">
+      </div>
+      <div>
+        <label class="form-label" for="pg-zoom">Zoom</label>
+        <input class="form-control" id="pg-zoom" type="number" min="0" max="22" step="any" value="13">
+      </div>
+      <div>
+        <label class="form-label" for="pg-height">Height (px)</label>
+        <input class="form-control" id="pg-height" type="number" min="50" max="1000" step="any" value="450">
+      </div>
+      <div>
+        <label class="form-label" for="pg-bearing">Bearing</label>
+        <input class="form-control" id="pg-bearing" type="number" min="-180" max="180" step="any" value="0">
+      </div>
+      <div>
+        <label class="form-label" for="pg-pitch">Pitch</label>
+        <input class="form-control" id="pg-pitch" type="number" min="0" max="60" step="any" value="0">
+      </div>
+    </div>
+
+    <label class="form-label" for="pg-style">Style</label>
+    <select class="form-select mb-3" id="pg-style">
+      <option value="https://tiles.openfreemap.org/styles/liberty">OpenFreeMap Liberty</option>
+      <option value="https://tiles.openfreemap.org/styles/bright">OpenFreeMap Bright</option>
+      <option value="https://tiles.openfreemap.org/styles/positron">OpenFreeMap Positron</option>
+      <option value="https://tiles.openfreemap.org/styles/dark">OpenFreeMap Dark</option>
+      <option value="">MapLibre demo (default)</option>
+    </select>
+
+    <fieldset class="mb-3">
+      <legend class="fs-6">Controls and interaction</legend>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="pg-navigation" data-option="navigation-control" data-default="true" checked><label class="form-check-label" for="pg-navigation">Navigation control</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="pg-scale" data-option="scale-control" data-default="false"><label class="form-check-label" for="pg-scale">Scale control</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="pg-fullscreen" data-option="fullscreen-control" data-default="false"><label class="form-check-label" for="pg-fullscreen">Fullscreen control</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="pg-geolocate" data-option="geolocate-control" data-default="false"><label class="form-check-label" for="pg-geolocate">Geolocate control</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="pg-scroll" data-option="scroll-zoom" data-default="true" checked><label class="form-check-label" for="pg-scroll">Scroll zoom</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="pg-drag" data-option="drag-pan" data-default="true" checked><label class="form-check-label" for="pg-drag">Drag to move</label></div>
+    </fieldset>
+
+    <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pg-marker" checked><label class="form-check-label" for="pg-marker">Marker</label></div>
+    <fieldset class="pg-pair" id="pg-marker-options">
+      <div>
+        <label class="form-label" for="pg-marker-lng">Longitude</label>
+        <input class="form-control" id="pg-marker-lng" type="number" min="-180" max="180" step="any" value="2.2945">
+      </div>
+      <div>
+        <label class="form-label" for="pg-marker-lat">Latitude</label>
+        <input class="form-control" id="pg-marker-lat" type="number" min="-90" max="90" step="any" value="48.8584">
+      </div>
+      <div>
+        <label class="form-label" for="pg-popup">Popup</label>
+        <input class="form-control" id="pg-popup" value="&lt;b&gt;Eiffel Tower&lt;/b&gt;">
+      </div>
+      <div>
+        <label class="form-label" for="pg-tooltip">Tooltip</label>
+        <input class="form-control" id="pg-tooltip" value="Eiffel Tower">
+      </div>
+      <div>
+        <label class="form-label" for="pg-icon">Icon</label>
+        <select class="form-select" id="pg-icon">
+          <option value="">Default marker</option>
+          <option value="bi-geo-alt-fill">bi-geo-alt-fill</option>
+          <option value="bi-pin-map-fill">bi-pin-map-fill</option>
+          <option value="bi-house-fill">bi-house-fill</option>
+          <option value="bi-building">bi-building</option>
+          <option value="bi-star-fill">bi-star-fill</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label" for="pg-color">Color</label>
+        <input class="form-control form-control-color" id="pg-color" type="color" value="#e74c3c">
+      </div>
+    </fieldset>
+  </div>
+  <div class="pg-output">
+    <div class="quarto-maplibre" id="pg-map"></div>
+    <p class="mt-2">Moving the map updates the options.</p>
+    <h2 class="fs-5">YAML</h2>
+    <pre><code id="pg-yaml"></code></pre>
+    <h2 class="fs-5">Inline</h2>
+    <pre><code id="pg-inline"></code></pre>
+  </div>
+</form>
+
+<script>
+(function () {
+  const el = (id) => document.getElementById("pg-" + id);
+  const form = el("form");
+  const toggles = [...form.querySelectorAll("[data-option]")];
+  const camel = (name) => name.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  let map;
+
+  // Options in the order they are written, without those at their default
+  function readOptions() {
+    const options = { center: [el("lng").valueAsNumber, el("lat").valueAsNumber], zoom: el("zoom").valueAsNumber, height: el("height").valueAsNumber };
+    if (el("bearing").valueAsNumber) options.bearing = el("bearing").valueAsNumber;
+    if (el("pitch").valueAsNumber) options.pitch = el("pitch").valueAsNumber;
+    if (el("style").value) options.style = el("style").value;
+    toggles.forEach((t) => {
+      if (String(t.checked) !== t.dataset.default) options[t.dataset.option] = t.checked;
+    });
+    if (el("marker").checked) {
+      const m = { position: [el("marker-lng").valueAsNumber, el("marker-lat").valueAsNumber] };
+      if (el("popup").value) m.popup = el("popup").value;
+      if (el("tooltip").value) m.tooltip = el("tooltip").value;
+      if (el("icon").value) {
+        m.icon = el("icon").value;
+        m["icon-color"] = el("color").value;
+      } else {
+        m.color = el("color").value;
+      }
+      options.markers = [m];
+    }
+    return options;
+  }
+
+  const list = (value) => Array.isArray(value) ? "[" + value.join(", ") + "]" : JSON.stringify(value);
+
+  function writeCode(options) {
+    const open = "{{" + "<", close = ">" + "}}";
+    const yaml = ["---", "maplibre:", "  mymap:"];
+    const inline = [];
+    for (const [name, value] of Object.entries(options)) {
+      if (name === "markers") {
+        yaml.push("    markers:");
+        Object.entries(value[0]).forEach(([k, v], i) => yaml.push((i ? "        " : "      - ") + k + ": " + list(v)));
+        // An apostrophe would end the quoted JSON
+        inline.push("markers='" + JSON.stringify(value).replace(/'/g, "\\u0027") + "'");
+      } else {
+        yaml.push("    " + name + ": " + list(value));
+        inline.push(name + "=" + (typeof value === "string" ? list(value) : Array.isArray(value) ? '"' + list(value) + '"' : value));
+      }
+    }
+    yaml.push("---", "", open + " maplibre mymap " + close);
+    el("yaml").textContent = yaml.join("\n");
+    el("inline").textContent = open + " maplibre " + inline.join(" ") + " " + close;
+  }
+
+  function drawMap(options) {
+    if (map) map.remove();
+    el("map").style.height = options.height + "px";
+    const mapOptions = { container: "pg-map", style: "https://demotiles.maplibre.org/style.json" };
+    for (const [name, value] of Object.entries(options)) {
+      if (!["height", "markers"].includes(name) && !name.endsWith("-control")) mapOptions[camel(name)] = value;
+    }
+    map = quartoMaplibreMap(mapOptions);
+    if (el("navigation").checked) map.addControl(new maplibregl.NavigationControl());
+    if (el("scale").checked) map.addControl(new maplibregl.ScaleControl());
+    if (el("fullscreen").checked) map.addControl(new maplibregl.FullscreenControl());
+    if (el("geolocate").checked) map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }));
+
+    (options.markers || []).forEach((m) => {
+      const markerOptions = {};
+      if (m.icon) {
+        const icon = document.createElement("i");
+        icon.className = m.icon;
+        icon.style.cssText = "font-size:24px;color:" + m["icon-color"];
+        markerOptions.element = document.createElement("div");
+        markerOptions.element.className = "quarto-maplibre-icon";
+        markerOptions.element.append(icon);
+      } else {
+        markerOptions.color = m.color;
+      }
+      const marker = new maplibregl.Marker(markerOptions).setLngLat(m.position).addTo(map);
+      if (m.popup) marker.setPopup(new maplibregl.Popup({ offset: 25 }).setHTML(m.popup));
+      if (m.tooltip) marker.getElement().title = m.tooltip;
+    });
+
+    map.on("moveend", () => {
+      const center = map.getCenter().wrap();
+      el("lng").value = +center.lng.toFixed(4);
+      el("lat").value = +center.lat.toFixed(4);
+      el("zoom").value = +map.getZoom().toFixed(2);
+      el("bearing").value = +map.getBearing().toFixed(1);
+      el("pitch").value = +map.getPitch().toFixed(1);
+      writeCode(readOptions());
+    });
+  }
+
+  function update() {
+    if (!form.checkValidity()) return;
+    el("marker-options").disabled = !el("marker").checked;
+    const options = readOptions();
+    const positions = [options.center, ...(options.markers || []).map((m) => m.position)].flat();
+    if (![...positions, options.zoom, options.height].every(Number.isFinite)) return;
+    writeCode(options);
+    drawMap(options);
+  }
+
+  form.addEventListener("change", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+})();
+</script>
+```
+
+The playground imitates the HTML output. See [Usage](usage.qmd) for more examples, such as several markers, images and limits.

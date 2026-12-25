@@ -1,0 +1,530 @@
+---
+title: Test YAML
+maplibre:
+  minimal:
+    center: [0, 0]
+    zoom: 2
+  basic:
+    center: [-0.09, 51.505]
+    zoom: 13
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+  markers:
+    center: [18.07, 59.33]
+    zoom: 12
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [18.07, 59.33]
+        popup: "<b>Stockholm</b><br>It's *in* **Sweden**"
+        tooltip: "Capital of Sweden"
+        color: "#e74c3c"
+      - position: [18.10, 59.35]
+        popup: 2024
+        draggable: true
+        scale: 1.5
+      - position: [18.05, 59.31]
+        draggable: false
+        rotation: 45
+  icons:
+    center: [2.32, 48.857]
+    zoom: 12
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [2.2945, 48.8584]
+        popup: "<b>Eiffel Tower</b>"
+        icon: "bi-geo-alt-fill"
+        icon-color: "tomato"
+        icon-size: 28
+      - position: [2.3376, 48.8606]
+        icon: "bi-building"
+      - position: [2.3499, 48.853]
+        tooltip: "Notre-Dame"
+        icon:
+          url: "https://upload.wikimedia.org/wikipedia/commons/8/88/Map_marker.svg"
+          size: [32, 32]
+          anchor: "bottom"
+  pitch:
+    center: [-74.006, 40.7128]
+    zoom: 15
+    pitch: 60
+    bearing: -17.6
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+  controls:
+    center: [18.07, 59.33]
+    zoom: 3
+    height: "320px"
+    scale-control: true
+    fullscreen-control: true
+    geolocate-control: true
+  all-off:
+    center: [18.07, 59.33]
+    zoom: 3
+    height: "320px"
+    navigation-control: false
+    scroll-zoom: false
+    drag-pan: false
+    drag-rotate: false
+    keyboard: false
+    double-click-zoom: false
+    touch-zoom-rotate: false
+  limits:
+    center: [18.07, 59.33]
+    zoom: 11
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    max-bounds: [[17.5, 59.1], [18.6, 59.6]]
+    min-zoom: 9
+    maxPitch: 85
+  style-object:
+    center: [139.69, 35.68]
+    zoom: 10
+    height: "320px"
+    style:
+      version: 8
+      sources:
+        osm:
+          type: raster
+          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"]
+          tileSize: 256
+          maxzoom: 19
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      layers:
+        - id: osm
+          type: raster
+          source: osm
+          paint:
+            raster-opacity: 0.6
+  backticks:
+    center: [2.35, 48.86]
+    zoom: 12
+    height: "320px"
+    style: "`https://tiles.openfreemap.org/styles/liberty?test=a--b*c*`"
+  letters:
+    center: [15, 60]
+    zoom: 3
+    height: "320px"
+    markers:
+      - position: [12.86, 56.24]
+        popup: "It's Ängelholm, not \"Århus\" – or Östersund"
+        tooltip: "ÅÄÖ åäö \"quoted\""
+  low:
+    center: [15, 60]
+    zoom: 2
+    height: 100
+  no-markers:
+    zoom: 1
+    height: "250px"
+    markers: []
+  bad-style:
+    height: "250px"
+    style: "missing-style.json"
+  no-position:
+    zoom: 1
+    markers:
+      - popup: "Lost"
+  swapped:
+    center: [35.68, 139.69]
+  bad-zoom:
+    zoom: high
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+---
+
+Tests for maps that are defined in the YAML metadata.
+
+## Maps
+
+### Minimal
+
+```yaml
+maplibre:
+  minimal:
+    center: [0, 0]
+    zoom: 2
+```
+
+```markdown
+{{{< maplibre minimal >}}}
+```
+
+**Expected:** world map with the default style and height
+
+{{< maplibre minimal >}}
+
+### Basic
+
+```yaml
+maplibre:
+  basic:
+    center: [-0.09, 51.505]
+    zoom: 13
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+```
+
+```markdown
+{{{< maplibre basic >}}}
+```
+
+**Expected:** London, 320 pixels high
+
+{{< maplibre basic >}}
+
+### Markers
+
+```yaml
+maplibre:
+  markers:
+    center: [18.07, 59.33]
+    zoom: 12
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [18.07, 59.33]
+        popup: "<b>Stockholm</b><br>It's *in* **Sweden**"
+        tooltip: "Capital of Sweden"
+        color: "#e74c3c"
+      - position: [18.10, 59.35]
+        popup: 2024
+        draggable: true
+        scale: 1.5
+      - position: [18.05, 59.31]
+        draggable: false
+        rotation: 45
+```
+
+```markdown
+{{{< maplibre markers >}}}
+```
+
+**Expected:** red marker with a tooltip and a formatted popup, a larger marker that can be dragged and has the popup "2024", and a rotated marker
+
+{{< maplibre markers >}}
+
+### Icons
+
+```yaml
+maplibre:
+  icons:
+    center: [2.32, 48.857]
+    zoom: 12
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [2.2945, 48.8584]
+        popup: "<b>Eiffel Tower</b>"
+        icon: "bi-geo-alt-fill"
+        icon-color: "tomato"
+        icon-size: 28
+      - position: [2.3376, 48.8606]
+        icon: "bi-building"
+      - position: [2.3499, 48.853]
+        tooltip: "Notre-Dame"
+        icon:
+          url: "https://upload.wikimedia.org/wikipedia/commons/8/88/Map_marker.svg"
+          size: [32, 32]
+          anchor: "bottom"
+```
+
+```markdown
+{{{< maplibre icons >}}}
+```
+
+**Expected:** red Bootstrap icon with a popup, a dark grey building, and an image with a tooltip
+
+{{< maplibre icons >}}
+
+### Pitch and bearing
+
+```yaml
+maplibre:
+  pitch:
+    center: [-74.006, 40.7128]
+    zoom: 15
+    pitch: 60
+    bearing: -17.6
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+```
+
+```markdown
+{{{< maplibre pitch >}}}
+```
+
+**Expected:** tilted and rotated map of New York
+
+{{< maplibre pitch >}}
+
+### Controls
+
+```yaml
+maplibre:
+  controls:
+    center: [18.07, 59.33]
+    zoom: 3
+    height: "320px"
+    scale-control: true
+    fullscreen-control: true
+    geolocate-control: true
+```
+
+```markdown
+{{{< maplibre controls >}}}
+```
+
+**Expected:** zoom buttons, scale bar, fullscreen button and location button
+
+{{< maplibre controls >}}
+
+### Options set to false
+
+```yaml
+maplibre:
+  all-off:
+    center: [18.07, 59.33]
+    zoom: 3
+    height: "320px"
+    navigation-control: false
+    scroll-zoom: false
+    drag-pan: false
+    drag-rotate: false
+    keyboard: false
+    double-click-zoom: false
+    touch-zoom-rotate: false
+```
+
+```markdown
+{{{< maplibre all-off >}}}
+```
+
+**Expected:** no zoom buttons, and the map can't be moved in any way
+
+{{< maplibre all-off >}}
+
+### Limits
+
+```yaml
+maplibre:
+  limits:
+    center: [18.07, 59.33]
+    zoom: 11
+    height: "320px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    max-bounds: [[17.5, 59.1], [18.6, 59.6]]
+    min-zoom: 9
+    maxPitch: 85
+```
+
+```markdown
+{{{< maplibre limits >}}}
+```
+
+**Expected:** map that can't be moved away from Stockholm or zoomed out far
+
+{{< maplibre limits >}}
+
+### Style object
+
+```yaml
+maplibre:
+  style-object:
+    center: [139.69, 35.68]
+    zoom: 10
+    height: "320px"
+    style:
+      version: 8
+      sources:
+        osm:
+          type: raster
+          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"]
+          tileSize: 256
+          maxzoom: 19
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      layers:
+        - id: osm
+          type: raster
+          source: osm
+          paint:
+            raster-opacity: 0.6
+```
+
+```markdown
+{{{< maplibre style-object >}}}
+```
+
+**Expected:** faded OpenStreetMap tiles of Tokyo, with a link in the attribution
+
+{{< maplibre style-object >}}
+
+### Special characters in a URL
+
+```yaml
+maplibre:
+  backticks:
+    center: [2.35, 48.86]
+    zoom: 12
+    height: "320px"
+    style: "`https://tiles.openfreemap.org/styles/liberty?test=a--b*c*`"
+```
+
+```markdown
+{{{< maplibre backticks >}}}
+```
+
+**Expected:** Paris. The URL keeps `--` and `*`
+
+{{< maplibre backticks >}}
+
+### Letters and quotes
+
+```yaml
+maplibre:
+  letters:
+    center: [15, 60]
+    zoom: 3
+    height: "320px"
+    markers:
+      - position: [12.86, 56.24]
+        popup: "It's Ängelholm, not \"Århus\" – or Östersund"
+        tooltip: "ÅÄÖ åäö \"quoted\""
+```
+
+```markdown
+{{{< maplibre letters >}}}
+```
+
+**Expected:** marker with the popup "It’s Ängelholm, not “Århus” – or Östersund" and a tooltip with ÅÄÖ åäö and quotes
+
+{{< maplibre letters >}}
+
+### Low map
+
+```yaml
+maplibre:
+  low:
+    center: [15, 60]
+    zoom: 2
+    height: 100
+```
+
+```markdown
+{{{< maplibre low >}}}
+```
+
+**Expected:** map that is 100 pixels high, with space below it
+
+{{< maplibre low >}}
+
+### Empty list of markers
+
+```yaml
+maplibre:
+  no-markers:
+    zoom: 1
+    height: "250px"
+    markers: []
+```
+
+```markdown
+{{{< maplibre no-markers >}}}
+```
+
+**Expected:** world map without markers
+
+{{< maplibre no-markers >}}
+
+### YAML with inline arguments
+
+```markdown
+{{{< maplibre basic zoom=9 height=250 >}}}
+```
+
+**Expected:** London from further away, 250 pixels high
+
+{{< maplibre basic zoom=9 height=250 >}}
+
+## Errors
+
+These show an error message instead of a map, and don't stop the page from being built.
+
+### Unknown name
+
+```markdown
+{{{< maplibre does-not-exist >}}}
+```
+
+**Expected:** error `map 'does-not-exist' not found in metadata`
+
+{{< maplibre does-not-exist >}}
+
+### Style that can't be loaded
+
+```yaml
+maplibre:
+  bad-style:
+    height: "250px"
+    style: "missing-style.json"
+```
+
+```markdown
+{{{< maplibre bad-style >}}}
+```
+
+**Expected:** empty map with an error that starts with `the map style can't be loaded`
+
+{{< maplibre bad-style >}}
+
+### Marker without a position
+
+```yaml
+maplibre:
+  no-position:
+    zoom: 1
+    markers:
+      - popup: "Lost"
+```
+
+```markdown
+{{{< maplibre no-position >}}}
+```
+
+**Expected:** error `position of marker 1 needs to be [longitude, latitude]`
+
+{{< maplibre no-position >}}
+
+### Latitude and longitude swapped
+
+```yaml
+maplibre:
+  swapped:
+    center: [35.68, 139.69]
+```
+
+```markdown
+{{{< maplibre swapped >}}}
+```
+
+**Expected:** error `'center' has a latitude outside -90 to 90, the order is [longitude, latitude]`
+
+{{< maplibre swapped >}}
+
+### Zoom as text
+
+```yaml
+maplibre:
+  bad-zoom:
+    zoom: high
+```
+
+```markdown
+{{{< maplibre bad-zoom >}}}
+```
+
+**Expected:** error `'zoom' needs to be a number`
+
+{{< maplibre bad-zoom >}}

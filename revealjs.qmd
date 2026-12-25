@@ -1,0 +1,67 @@
+---
+title: Presentation
+maplibre:
+  map-basic:
+    center: [2.35, 48.86]
+    zoom: 13
+    height: "400px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+  map-markers:
+    center: [18.07, 59.33]
+    zoom: 12
+    height: "400px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [18.07, 59.33]
+        popup: "<b>Stockholm</b><br>Capital of Sweden"
+        color: "#e74c3c"
+      - position: [18.10, 59.35]
+        popup: "Djurgården"
+        color: "#2ecc71"
+      - position: [18.05, 59.31]
+        popup: "Södermalm"
+        color: "#3498db"
+  map-pitch:
+    center: [-74.006, 40.7128]
+    zoom: 15
+    pitch: 60
+    bearing: -17.6
+    height: "400px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+format:
+  revealjs:
+    smaller: true
+    scrollable: true
+---
+
+## Basic map
+
+{{< maplibre map-basic >}}
+
+## Markers
+
+{{< maplibre map-markers >}}
+
+## 3D pitch and bearing
+
+{{< maplibre map-pitch >}}
+
+## Inline map
+
+```markdown
+{{{< maplibre center="[2.35, 48.86]" zoom=14 style="https://tiles.openfreemap.org/styles/liberty" height="350px" >}}}
+```
+
+{{< maplibre center="[2.35, 48.86]" zoom=14 style="https://tiles.openfreemap.org/styles/liberty" height="350px" >}}
+
+## Inline map with markers
+
+```markdown
+{{{< maplibre center="[18.07, 59.33]" zoom=12 style="https://tiles.openfreemap.org/styles/liberty" height="350px" markers='[{"position":[18.07,59.33],"popup":"<b>Stockholm</b>","color":"#e74c3c"},{"position":[18.10,59.35],"popup":"Djurgarden","color":"#2ecc71"}]' >}}}
+```
+
+{{< maplibre center="[18.07, 59.33]" zoom=12 style="https://tiles.openfreemap.org/styles/liberty" height="350px" markers='[{"position":[18.07,59.33],"popup":"<b>Stockholm</b>","color":"#e74c3c"},{"position":[18.10,59.35],"popup":"Djurgarden","color":"#2ecc71"}]' >}}
+
+## Controls disabled
+
+{{< maplibre center="[18.07, 59.33]" zoom=10 style="https://tiles.openfreemap.org/styles/liberty" height="350px" navigation-control="false" scroll-zoom="false" >}}

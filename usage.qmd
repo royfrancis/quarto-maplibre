@@ -1,0 +1,404 @@
+---
+title: Usage
+maplibre:
+  map-basic:
+    center: [-0.09, 51.505]
+    zoom: 13
+    height: "400px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+  map-markers:
+    center: [18.07, 59.33]
+    zoom: 12
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [18.07, 59.33]
+        popup: "<b>Stockholm</b><br>Capital of Sweden"
+        tooltip: "Stockholm"
+        color: "#e74c3c"
+      - position: [18.10, 59.35]
+        popup: "Drag me"
+        color: "#2ecc71"
+        draggable: true
+      - position: [18.05, 59.31]
+        popup: "Södermalm"
+        color: "#3498db"
+        rotation: 45
+        scale: 1.5
+  map-icons:
+    center: [2.3222, 48.8566]
+    zoom: 13
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [2.2945, 48.8584]
+        popup: "<b>Eiffel Tower</b>"
+        icon: "bi-geo-alt-fill"
+        icon-color: "tomato"
+        icon-size: 28
+        anchor: "bottom"
+      - position: [2.3376, 48.8606]
+        popup: "<b>Louvre Museum</b>"
+        icon: "bi-building"
+        icon-color: "#4a90d9"
+      - position: [2.3499, 48.853]
+        popup: "<b>Notre-Dame</b>"
+        icon: "bi-pin-map-fill"
+        icon-color: "green"
+        icon-size: 26
+  map-image:
+    center: [2.2945, 48.8584]
+    zoom: 13
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [2.2945, 48.8584]
+        popup: "<b>Eiffel Tower</b>"
+        icon:
+          url: "https://upload.wikimedia.org/wikipedia/commons/8/88/Map_marker.svg"
+          size: [32, 32]
+          anchor: "bottom"
+  map-pitch:
+    center: [-74.006, 40.7128]
+    zoom: 15
+    pitch: 60
+    bearing: -17.6
+    style: "https://tiles.openfreemap.org/styles/liberty"
+  map-controls:
+    center: [-74.006, 40.7128]
+    zoom: 12
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    navigation-control: true
+    scale-control: true
+    fullscreen-control: true
+    geolocate-control: true
+  map-static:
+    center: [-74.006, 40.7128]
+    zoom: 12
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    navigation-control: false
+    scroll-zoom: false
+    drag-pan: false
+    drag-rotate: false
+    keyboard: false
+    double-click-zoom: false
+    touch-zoom-rotate: false
+  map-limits:
+    center: [18.07, 59.33]
+    zoom: 11
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    min-zoom: 9
+    max-zoom: 14
+    max-bounds: [[17.5, 59.1], [18.6, 59.6]]
+  map-raster:
+    center: [139.69, 35.68]
+    zoom: 10
+    style:
+      version: 8
+      sources:
+        osm:
+          type: raster
+          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"]
+          tileSize: 256
+          maxzoom: 19
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      layers:
+        - id: osm
+          type: raster
+          source: osm
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+---
+
+The `maplibre` shortcode adds interactive maps to HTML and RevealJS documents. Maps can be defined in two ways, which can also be combined:
+
+1. **YAML metadata**: define maps in the document YAML and refer to them by name
+2. **Inline arguments**: write the options directly in the shortcode
+
+Positions are written as `[longitude, latitude]`.
+
+## Basic map
+
+### YAML metadata
+
+````markdown
+---
+maplibre:
+  map-basic:
+    center: [-0.09, 51.505]
+    zoom: 13
+    height: "400px"
+    style: "https://tiles.openfreemap.org/styles/liberty"
+---
+
+{{{< maplibre map-basic >}}}
+````
+
+{{< maplibre map-basic >}}
+
+### Inline arguments
+
+```markdown
+{{{< maplibre center="[2.35, 48.86]" zoom=13 height="350px" style="https://tiles.openfreemap.org/styles/liberty" >}}}
+```
+
+{{< maplibre center="[2.35, 48.86]" zoom=13 height="350px" style="https://tiles.openfreemap.org/styles/liberty" >}}
+
+### Both
+
+Inline arguments override the options of the named map:
+
+```markdown
+{{{< maplibre map-basic zoom=10 height="300px" >}}}
+```
+
+{{< maplibre map-basic zoom=10 height="300px" >}}
+
+### Default map
+
+Without any arguments, a world map is shown:
+
+```markdown
+{{{< maplibre >}}}
+```
+
+{{< maplibre >}}
+
+## Markers
+
+`popup` is shown on click and can contain HTML. `tooltip` is shown on hover.
+
+````markdown
+---
+maplibre:
+  map-markers:
+    center: [18.07, 59.33]
+    zoom: 12
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [18.07, 59.33]
+        popup: "<b>Stockholm</b><br>Capital of Sweden"
+        tooltip: "Stockholm"
+        color: "#e74c3c"
+      - position: [18.10, 59.35]
+        popup: "Drag me"
+        color: "#2ecc71"
+        draggable: true
+      - position: [18.05, 59.31]
+        popup: "Södermalm"
+        color: "#3498db"
+        rotation: 45
+        scale: 1.5
+---
+
+{{{< maplibre map-markers >}}}
+````
+
+{{< maplibre map-markers >}}
+
+### Inline markers
+
+Lists are written as JSON when inline:
+
+```markdown
+{{{< maplibre center="[18.07, 59.33]" zoom=12 height="350px" style="https://tiles.openfreemap.org/styles/liberty" markers='[{"position":[18.07,59.33],"popup":"<b>Stockholm</b>","color":"#e74c3c"},{"position":[18.10,59.35],"tooltip":"Djurgården"}]' >}}}
+```
+
+{{< maplibre center="[18.07, 59.33]" zoom=12 height="350px" style="https://tiles.openfreemap.org/styles/liberty" markers='[{"position":[18.07,59.33],"popup":"<b>Stockholm</b>","color":"#e74c3c"},{"position":[18.10,59.35],"tooltip":"Djurgården"}]' >}}
+
+### Bootstrap Icons
+
+Use the class of any [Bootstrap Icon](https://icons.getbootstrap.com/), such as `bi-geo-alt-fill`. These icons are part of Quarto HTML documents, but not of RevealJS presentations.
+
+````markdown
+---
+maplibre:
+  map-icons:
+    center: [2.3222, 48.8566]
+    zoom: 13
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [2.2945, 48.8584]
+        popup: "<b>Eiffel Tower</b>"
+        icon: "bi-geo-alt-fill"
+        icon-color: "tomato"
+        icon-size: 28
+        anchor: "bottom"
+      - position: [2.3376, 48.8606]
+        popup: "<b>Louvre Museum</b>"
+        icon: "bi-building"
+        icon-color: "#4a90d9"
+      - position: [2.3499, 48.853]
+        popup: "<b>Notre-Dame</b>"
+        icon: "bi-pin-map-fill"
+        icon-color: "green"
+        icon-size: 26
+---
+
+{{{< maplibre map-icons >}}}
+````
+
+{{< maplibre map-icons >}}
+
+### Images
+
+`url` is a path or a web address, and `size` is the width and height in pixels:
+
+````markdown
+---
+maplibre:
+  map-image:
+    center: [2.2945, 48.8584]
+    zoom: 13
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    markers:
+      - position: [2.2945, 48.8584]
+        popup: "<b>Eiffel Tower</b>"
+        icon:
+          url: "https://upload.wikimedia.org/wikipedia/commons/8/88/Map_marker.svg"
+          size: [32, 32]
+          anchor: "bottom"
+---
+
+{{{< maplibre map-image >}}}
+````
+
+{{< maplibre map-image >}}
+
+## Pitch and bearing
+
+````markdown
+---
+maplibre:
+  map-pitch:
+    center: [-74.006, 40.7128]
+    zoom: 15
+    pitch: 60
+    bearing: -17.6
+    style: "https://tiles.openfreemap.org/styles/liberty"
+---
+
+{{{< maplibre map-pitch >}}}
+````
+
+{{< maplibre map-pitch >}}
+
+## Controls
+
+````markdown
+---
+maplibre:
+  map-controls:
+    center: [-74.006, 40.7128]
+    zoom: 12
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    navigation-control: true
+    scale-control: true
+    fullscreen-control: true
+    geolocate-control: true
+---
+
+{{{< maplibre map-controls >}}}
+````
+
+{{< maplibre map-controls >}}
+
+## Interaction
+
+Every way to move the map can be turned off, for example to show a fixed map:
+
+````markdown
+---
+maplibre:
+  map-static:
+    center: [-74.006, 40.7128]
+    zoom: 12
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    navigation-control: false
+    scroll-zoom: false
+    drag-pan: false
+    drag-rotate: false
+    keyboard: false
+    double-click-zoom: false
+    touch-zoom-rotate: false
+---
+
+{{{< maplibre map-static >}}}
+````
+
+{{< maplibre map-static >}}
+
+Set `hash: true` to keep the position of the map in the page address, so that readers can share a view. Use it for one map per page.
+
+## Limits
+
+````markdown
+---
+maplibre:
+  map-limits:
+    center: [18.07, 59.33]
+    zoom: 11
+    style: "https://tiles.openfreemap.org/styles/liberty"
+    min-zoom: 9
+    max-zoom: 14
+    max-bounds: [[17.5, 59.1], [18.6, 59.6]]
+---
+
+{{{< maplibre map-limits >}}}
+````
+
+{{< maplibre map-limits >}}
+
+## Map styles
+
+The default style is the MapLibre demo style, which only shows countries. [OpenFreeMap](https://openfreemap.org/) has detailed styles that are free to use without an API key:
+
+- `https://tiles.openfreemap.org/styles/liberty`
+- `https://tiles.openfreemap.org/styles/bright`
+- `https://tiles.openfreemap.org/styles/positron`
+- `https://tiles.openfreemap.org/styles/dark`
+
+A style can also be written as an object, following the [MapLibre style specification](https://maplibre.org/maplibre-style-spec/):
+
+````markdown
+---
+maplibre:
+  map-raster:
+    center: [139.69, 35.68]
+    zoom: 10
+    style:
+      version: 8
+      sources:
+        osm:
+          type: raster
+          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"]
+          tileSize: 256
+          maxzoom: 19
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      layers:
+        - id: osm
+          type: raster
+          source: osm
+---
+
+{{{< maplibre map-raster >}}}
+````
+
+{{< maplibre map-raster >}}
+
+Quarto reads YAML text as markdown, which changes characters such as `--` and `*`. Wrap a URL or API key with such characters in backticks:
+
+```yaml
+style: "`https://example.com/style.json?key=a--b`"
+```
+
+## Other options
+
+Any other [map option](https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/MapOptions/) or [marker option](https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/MarkerOptions/) of MapLibre can be used too, in kebab-case or camelCase:
+
+```markdown
+{{{< maplibre center="[-74.006, 40.7128]" zoom=15 max-pitch=85 pitch=80 height="350px" style="https://tiles.openfreemap.org/styles/liberty" markers='[{"position":[-74.006,40.7128],"opacity":0.5}]' >}}}
+```
+
+{{< maplibre center="[-74.006, 40.7128]" zoom=15 max-pitch=85 pitch=80 height="350px" style="https://tiles.openfreemap.org/styles/liberty" markers='[{"position":[-74.006,40.7128],"opacity":0.5}]' >}}
+
+See the [README](https://github.com/royfrancis/quarto-maplibre#options) for a list of all options.

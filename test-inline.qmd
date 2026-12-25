@@ -1,0 +1,221 @@
+---
+title: Test Inline
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+---
+
+Tests for maps that are defined with inline arguments. This page has no `maplibre` key in the YAML.
+
+## Maps
+
+### No arguments
+
+```markdown
+{{{< maplibre >}}}
+```
+
+**Expected:** world map with the default style and height
+
+{{< maplibre >}}
+
+### Basic
+
+```markdown
+{{{< maplibre center="[2.35, 48.86]" zoom=14 height="320px" style="https://tiles.openfreemap.org/styles/liberty" >}}}
+```
+
+**Expected:** Paris, 320 pixels high
+
+{{< maplibre center="[2.35, 48.86]" zoom=14 height="320px" style="https://tiles.openfreemap.org/styles/liberty" >}}
+
+### Height as a number
+
+```markdown
+{{{< maplibre center="[2.35, 48.86]" zoom=3 height=250 >}}}
+```
+
+**Expected:** map that is 250 pixels high
+
+{{< maplibre center="[2.35, 48.86]" zoom=3 height=250 >}}
+
+### Pitch and bearing
+
+```markdown
+{{{< maplibre center="[-74.006, 40.7128]" zoom=15 pitch=60 bearing=-17.6 height="320px" style="https://tiles.openfreemap.org/styles/liberty" >}}}
+```
+
+**Expected:** tilted and rotated map of New York
+
+{{< maplibre center="[-74.006, 40.7128]" zoom=15 pitch=60 bearing=-17.6 height="320px" style="https://tiles.openfreemap.org/styles/liberty" >}}
+
+### Controls
+
+```markdown
+{{{< maplibre center="[18.07, 59.33]" zoom=3 height="320px" scale-control=true fullscreen-control=true geolocate-control=true >}}}
+```
+
+**Expected:** zoom buttons, scale bar, fullscreen button and location button
+
+{{< maplibre center="[18.07, 59.33]" zoom=3 height="320px" scale-control=true fullscreen-control=true geolocate-control=true >}}
+
+### Options set to false
+
+```markdown
+{{{< maplibre center="[18.07, 59.33]" zoom=3 height="320px" navigation-control="false" scroll-zoom=false drag-pan=false >}}}
+```
+
+**Expected:** no zoom buttons, and the map can't be dragged or zoomed with the scroll wheel
+
+{{< maplibre center="[18.07, 59.33]" zoom=3 height="320px" navigation-control="false" scroll-zoom=false drag-pan=false >}}
+
+### Lists and other MapLibre options
+
+```markdown
+{{{< maplibre center="[18.07, 59.33]" zoom=11 height="320px" style="https://tiles.openfreemap.org/styles/liberty" max-bounds="[[17.5, 59.1], [18.6, 59.6]]" minZoom=9 max-pitch=85 >}}}
+```
+
+**Expected:** map that can't be moved away from Stockholm or zoomed out far
+
+{{< maplibre center="[18.07, 59.33]" zoom=11 height="320px" style="https://tiles.openfreemap.org/styles/liberty" max-bounds="[[17.5, 59.1], [18.6, 59.6]]" minZoom=9 max-pitch=85 >}}
+
+### Markers
+
+```markdown
+{{{< maplibre center="[18.07, 59.33]" zoom=12 height="320px" style="https://tiles.openfreemap.org/styles/liberty" markers='[{"position":[18.07,59.33],"popup":"<b>Stockholm</b>","tooltip":"Capital of Sweden","color":"#e74c3c"},{"position":[18.10,59.35],"popup":"It\u0027s Djurgården","scale":1.5}]' >}}}
+```
+
+**Expected:** red marker with a bold popup and a tooltip, and a larger blue marker with an apostrophe in the popup
+
+{{< maplibre center="[18.07, 59.33]" zoom=12 height="320px" style="https://tiles.openfreemap.org/styles/liberty" markers='[{"position":[18.07,59.33],"popup":"<b>Stockholm</b>","tooltip":"Capital of Sweden","color":"#e74c3c"},{"position":[18.10,59.35],"popup":"It\u0027s Djurgården","scale":1.5}]' >}}
+
+### Letters and quotes
+
+```markdown
+{{{< maplibre center="[15, 60]" zoom=3 height="320px" markers='[{"position":[12.86,56.24],"popup":"It’s Ängelholm, not “Århus” – or Östersund","tooltip":"ÅÄÖ åäö \"quoted\""}]' >}}}
+```
+
+**Expected:** marker with the popup "It’s Ängelholm, not “Århus” – or Östersund" and a tooltip with ÅÄÖ åäö and quotes
+
+{{< maplibre center="[15, 60]" zoom=3 height="320px" markers='[{"position":[12.86,56.24],"popup":"It’s Ängelholm, not “Århus” – or Östersund","tooltip":"ÅÄÖ åäö \"quoted\""}]' >}}
+
+### Icons
+
+```markdown
+{{{< maplibre center="[2.32, 48.857]" zoom=12 height="320px" style="https://tiles.openfreemap.org/styles/liberty" markers='[{"position":[2.2945,48.8584],"icon":"bi-geo-alt-fill","icon-color":"tomato","icon-size":28},{"position":[2.3499,48.853],"icon":{"url":"https://upload.wikimedia.org/wikipedia/commons/8/88/Map_marker.svg","size":[32,32],"anchor":"bottom"}}]' >}}}
+```
+
+**Expected:** red Bootstrap icon and an image
+
+{{< maplibre center="[2.32, 48.857]" zoom=12 height="320px" style="https://tiles.openfreemap.org/styles/liberty" markers='[{"position":[2.2945,48.8584],"icon":"bi-geo-alt-fill","icon-color":"tomato","icon-size":28},{"position":[2.3499,48.853],"icon":{"url":"https://upload.wikimedia.org/wikipedia/commons/8/88/Map_marker.svg","size":[32,32],"anchor":"bottom"}}]' >}}
+
+### Inside a sentence
+
+**Expected:** map between the words "before" and "after"
+
+Text before {{< maplibre zoom=1 height="250px" >}} and after.
+
+## Errors
+
+These show an error message instead of a map, and don't stop the page from being built.
+
+### Name without YAML
+
+```markdown
+{{{< maplibre mymap >}}}
+```
+
+**Expected:** error `no 'maplibre' key in document metadata`
+
+{{< maplibre mymap >}}
+
+### Center without brackets
+
+```markdown
+{{{< maplibre center="2.35, 48.86" >}}}
+```
+
+**Expected:** error `'center' needs to be [longitude, latitude]`
+
+{{< maplibre center="2.35, 48.86" >}}
+
+### Center with one value
+
+```markdown
+{{{< maplibre center="[2.35]" >}}}
+```
+
+**Expected:** error `'center' needs to be [longitude, latitude]`
+
+{{< maplibre center="[2.35]" >}}
+
+### Center with latitude and longitude swapped
+
+```markdown
+{{{< maplibre center="[35.68, 139.69]" >}}}
+```
+
+**Expected:** error `'center' has a latitude outside -90 to 90, the order is [longitude, latitude]`
+
+{{< maplibre center="[35.68, 139.69]" >}}
+
+### Center with text
+
+```markdown
+{{{< maplibre center="[a, b]" >}}}
+```
+
+**Expected:** error `'center' is not valid JSON: [a, b]`
+
+{{< maplibre center="[a, b]" >}}
+
+### Zoom as text
+
+```markdown
+{{{< maplibre zoom="high" >}}}
+```
+
+**Expected:** error `'zoom' needs to be a number`
+
+{{< maplibre zoom="high" >}}
+
+### Markers as text
+
+```markdown
+{{{< maplibre markers="none" >}}}
+```
+
+**Expected:** error `'markers' needs to be a list`
+
+{{< maplibre markers="none" >}}
+
+### Markers as an object
+
+```markdown
+{{{< maplibre markers='{"position":[1,2]}' >}}}
+```
+
+**Expected:** error `'markers' needs to be a list`
+
+{{< maplibre markers='{"position":[1,2]}' >}}
+
+### Marker without a position
+
+```markdown
+{{{< maplibre markers='[{"popup":"Lost"}]' >}}}
+```
+
+**Expected:** error `position of marker 1 needs to be [longitude, latitude]`
+
+{{< maplibre markers='[{"popup":"Lost"}]' >}}
+
+### Image icon without a URL
+
+```markdown
+{{{< maplibre markers='[{"position":[1,2],"icon":{"size":[10,10]}}]' >}}}
+```
+
+**Expected:** error `icon of marker 1 needs a url`
+
+{{< maplibre markers='[{"position":[1,2],"icon":{"size":[10,10]}}]' >}}
